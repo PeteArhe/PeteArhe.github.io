@@ -275,7 +275,7 @@
       <p class="step-sub">I/we accept the following terms and conditions for childcare with TARG Family Day Home Agency for my/our child or children, in accordance with the enrolment agreement completed and signed with our Educator.</p>
       <div class="legal-block">
         <p><strong>5.1</strong> I/we agree to submit all registration, consent, contract and medical forms before the child's first day of care, and to update the Agency about any change in emergency contacts, personal information or medical information within 48 hours of the change.</p>
-        <p><strong>5.2</strong> For my/our monthly payment, I/we agree to submit the Pre-Authorized Debit (PAD) agreement and understand that payments are due on the 1st business day of each month.</p>
+        <p><strong>5.2</strong> If I/we choose to pay the Agency by Pre-Authorized Debit (PAD), I/we agree to submit the PAD agreement, and I/we understand that payments are due on the 1st business day of each month.</p>
         <p><strong>5.3</strong> If registering more than one month in advance of the start date, a non-refundable deposit is charged according to the agreement with the Educator to secure the placement. This amount is credited towards the first month's parent portion.</p>
         <p><strong>5.4</strong> If I/we opt for any optional services, I/we agree to the associated charge as specified in the enrolment agreement with the Educator. The monthly optional service fee is charged in addition to the flat monthly fee of $326.25 for full time or $230.00 for part time, on the 1st business day of each month.</p>
         <p><strong>5.5</strong> If we choose not to opt in and pay for the meals and snacks service, this is completely okay and will not affect my child(ren)'s enrolment, but I agree to provide two snacks and a lunch daily and to ensure they come to the day home having had breakfast. Food must include balanced nutrition. Each day a child does not have food provided there is a $20/day fee to cover the cost of providing food and the inconvenience to the Educator.</p>
@@ -375,7 +375,7 @@
     <!-- STEP 9 - Placement, schedule and fees -->
     <section class="form-page">
       <p class="step-title">Program Placement, Schedule and Fees</p>
-      <p class="step-sub">This confirms the details of your child's placement, schedule and fees with your TARG Family Day Home Agency Educator. Fees are collected by the Agency by Pre-Authorized Debit on the 1st business day of each month.</p>
+      <p class="step-sub">This confirms the details of your child's placement, schedule and fees with your TARG Family Day Home Agency Educator. Where parents choose Pre-Authorized Debit, fees are collected by the Agency on the 1st business day of each month.</p>
       <div class="field">
         <label class="f-label" for="startDate">Contracted start date</label>
         <input type="date" id="startDate" required>
@@ -464,57 +464,57 @@
     </section>
 
     <!-- STEP 10 - PAD -->
-    <section class="form-page">
-      <p class="step-title">Pre-Authorized Debit (PAD) Agreement</p>
+    <section class="form-page" id="padPage">
+      <p class="step-title">Pre-Authorized Debit (PAD) Agreement (optional)</p>
       <p class="step-sub">TARG E-comm &amp; T-comm Limited, 5940 MacLeod Trail South, Calgary, AB T2H 2G4. Tel: 403 879 9425. Email: info@targ.ca | www.targ.ca</p>
       <p class="step-sub"><strong>1. Payor &amp; banking details</strong> (attach a void cheque or bank letter when you return this form).</p>
       <div class="field">
         <label class="f-label" for="padPayor">Payor name(s)</label>
-        <input type="text" id="padPayor" required>
+        <input type="text" id="padPayor">
       </div>
       <div class="row-2">
         <div class="field">
           <label class="f-label" for="padEmail">Email</label>
-          <input type="email" id="padEmail" required>
+          <input type="email" id="padEmail">
         </div>
         <div class="field">
           <label class="f-label" for="padPhone">Phone</label>
-          <input type="tel" id="padPhone" required>
+          <input type="tel" id="padPhone">
         </div>
       </div>
       <div class="field">
         <label class="f-label" for="padAddress">Address</label>
-        <input type="text" id="padAddress" required>
+        <input type="text" id="padAddress">
       </div>
       <div class="row-2">
         <div class="field">
           <label class="f-label" for="padBank">Financial institution (FI)</label>
-          <input type="text" id="padBank" required>
+          <input type="text" id="padBank">
         </div>
         <div class="field">
           <label class="f-label" for="padFirstDraw">First draw date</label>
-          <input type="date" id="padFirstDraw" required>
+          <input type="date" id="padFirstDraw">
         </div>
       </div>
       <fieldset>
         <legend>Service type</legend>
         <div class="choice-grid">
-          <label class="choice"><input type="radio" name="padServiceType" value="Personal" required><span class="pill">Personal</span></label>
+          <label class="choice"><input type="radio" name="padServiceType" value="Personal"><span class="pill">Personal</span></label>
           <label class="choice"><input type="radio" name="padServiceType" value="Business"><span class="pill">Business</span></label>
         </div>
       </fieldset>
       <div class="field">
         <label class="f-label" for="padAccount">FI account number</label>
-        <input type="text" id="padAccount" required inputmode="numeric" autocomplete="off">
+        <input type="text" id="padAccount" inputmode="numeric" autocomplete="off">
       </div>
       <div class="row-2">
         <div class="field">
           <label class="f-label" for="padTransit">FI transit number (5 digits)</label>
-          <input type="text" id="padTransit" required inputmode="numeric" autocomplete="off" maxlength="5">
+          <input type="text" id="padTransit" inputmode="numeric" autocomplete="off" maxlength="5">
         </div>
         <div class="field">
           <label class="f-label" for="padFi">FI number (3 digits)</label>
-          <input type="text" id="padFi" required inputmode="numeric" autocomplete="off" maxlength="3">
+          <input type="text" id="padFi" inputmode="numeric" autocomplete="off" maxlength="3">
         </div>
       </div>
       <div class="legal-block">
@@ -531,7 +531,7 @@
         <h4>4. Authorisation &amp; signatures</h4>
         <p>I/we warrant that all persons whose signatures are required to sign on this account have signed. I/we acknowledge that delivery of this authorisation to TARG constitutes delivery to my/our financial institution.</p>
       </div>
-      <label class="ack"><input type="checkbox" id="ackPad" required><span>I/we authorise the Pre-Authorized Debit on the terms above, and will attach a void cheque or bank letter.</span></label>
+      <label class="ack"><input type="checkbox" id="ackPad"><span>I/we authorise the Pre-Authorized Debit on the terms above, and will attach a void cheque or bank letter.</span></label>
     </section>
 
     <!-- STEP 11 - Execution -->
@@ -935,6 +935,7 @@
         if (r.name === name && r.value === data.radios[name]) r.checked = true;
       });
     });
+    padSync();
     // Return to the furthest step, but never past the first incomplete one.
     var target = Math.min(data.step || 0, totalSteps - 1), i;
     for (i = 0; i < target; i++) {
@@ -943,6 +944,27 @@
     }
     current = target; updateNav();
   }
+  // ------------------------------------------------------------
+  //  PAD PAGE IS OPTIONAL (Pete, 17 Dec 2026). Paying TARG by
+  //  Pre-Authorized Debit is a choice, so a parent who leaves the
+  //  bank boxes empty can still submit. As soon as any bank detail
+  //  is typed (FI name, account, transit or FI number), every PAD
+  //  field becomes required again so a started PAD is complete.
+  // ------------------------------------------------------------
+  function padSync() {
+    var page = document.getElementById('padPage'); if (!page) return;
+    var started = ['padBank', 'padAccount', 'padTransit', 'padFi'].some(function (id) {
+      var el = document.getElementById(id); return el && String(el.value || '').trim() !== '';
+    });
+    Array.prototype.forEach.call(page.querySelectorAll('input'), function (el) {
+      if (el.type === 'radio' && el.value !== 'Personal') return; // one required radio per group
+      el.required = started;
+      if (!started && el.classList) el.classList.remove('field-missing');
+    });
+    if (!started) Array.prototype.forEach.call(page.querySelectorAll('.field-missing'), function (el) { el.classList.remove('field-missing'); });
+  }
+  form.addEventListener('input', padSync);
+  form.addEventListener('change', padSync);
   var saveTimer = null;
   function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 300); }
   form.addEventListener('input', queueSave);
