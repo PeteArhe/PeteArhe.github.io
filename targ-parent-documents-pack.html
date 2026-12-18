@@ -674,7 +674,20 @@
   function openForm(stage1) {
     HANDOFF.lockedFields.forEach(function (id) {
       var el = document.getElementById(id); if (!el) return;
-      el.value = (stage1 && stage1[id]) || '';
+      var given = String((stage1 && stage1[id]) || '').trim();
+      // 18 Dec 2026 (Pete): if the Agency did not enter a real Educator name (blank, or a placeholder such as
+      // "to be confirmed"), leave the box EMPTY and editable - the parent must enter their child's Educator.
+      if (id === 'educatorProgram' && (!given || /to be confirmed|not known|unknown|^tbc$|^n\/?a$/i.test(given))) {
+        el.value = ''; el.readOnly = false; el.classList.remove('locked'); el.required = true;
+        el.placeholder = "Name of your child's Educator / dayhome";
+        if (!el.parentNode.querySelector('.locked-note')) {
+          var hint = document.createElement('p'); hint.className = 'locked-note';
+          hint.textContent = "Please enter the name of the Educator (dayhome) your child attends.";
+          el.parentNode.appendChild(hint);
+        }
+        return;
+      }
+      el.value = given;
       el.readOnly = true; el.classList.add('locked');
       if (!el.parentNode.querySelector('.locked-note')) {
         var note = document.createElement('p'); note.className = 'locked-note'; note.textContent = 'Filled in by the Agency';
